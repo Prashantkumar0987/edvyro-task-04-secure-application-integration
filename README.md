@@ -87,8 +87,28 @@ Add your deployed website URL here.
 
 ## GitHub Repository
 
-Add your GitHub repository URL here.
+[Add your GitHub repository URL here.](https://github.com/Prashantkumar0987/responsive-internship-board.git)
 
 ## Author
 
 Prashant Kumar
+
+## Screenshots
+
+### Desktop Homepage
+![Desktop](c:\Users\prash\OneDrive\Pictures\Screenshots\desktop.png.png)
+
+### Mobile Homepage
+![Mobile](c:\Users\prash\OneDrive\Pictures\Screenshots\mobile.png.jpeg )
+
+### Search Results
+![Search](c:\Users\prash\OneDrive\Pictures\Screenshots\search,domain.png.png)
+
+### Filtered Results
+![Filter](c:\Users\prash\OneDrive\Pictures\Screenshots\search,domain.png.png)
+
+### Internship Details
+![Details](c:\Users\prash\OneDrive\Pictures\Screenshots\details.png.png)
+
+## Live Demo
+https://prashantkumar0987.github.io/responsive-internship-board/
