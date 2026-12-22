@@ -115,101 +115,74 @@ https://prashantkumar0987.github.io/responsive-internship-board/
 
 
 
-# InternHub – Internship Board REST API
+# Backend – REST API Documentation
 
-## Project Overview
+## Overview
 
-InternHub is a responsive internship board with a REST API built using Node.js, Express.js and SQLite.
+The InternHub backend is a RESTful API developed using Node.js, Express.js and SQLite. It supports internship management through CRUD operations, input validation and pagination.
 
-The backend allows users to create, view, update and delete internship records. It also supports pagination and input validation.
-
-## Technologies Used
+## Technologies
 
 - Node.js
 - Express.js
 - SQLite
 - Better-SQLite3
 - JavaScript
-- HTML, CSS and JavaScript (Frontend)
-- Postman (API Testing)
+- Postman
 
-## Features
-
-- RESTful API development
-- Create internship records
-- Get all internships
-- Get internship details by ID
-- Update internship information
-- Delete internship records
-- Pagination support
-- Input validation
-- SQLite database persistence
-- API health-check endpoint
-
-## Project Structure
-
-```text
-responsive-internship-board/
-│
-├── backend/
-│   ├── database/
-│   │   ├── db.js
-│   │   └── schema.sql
-│   │
-│   ├── routes/
-│   │   └── internships.js
-│   │
-│   ├── server.js
-│   ├── package.json
-│   ├── package-lock.json
-│   └── .env
-│
-├── screenshots/
-├── index.html
-├── style.css
-├── script.js
-└── README.md
-```
-
-## Installation and Setup
-
-### 1. Clone the repository
+## Installation
 
 ```bash
 git clone https://github.com/Prashantkumar0987/responsive-internship-board.git
-```
 
-### 2. Navigate to the backend folder
-
-```bash
 cd responsive-internship-board/backend
-```
 
-### 3. Install dependencies
-
-```bash
 npm install
 ```
 
-### 4. Configure environment variables
+## Environment Configuration
 
-Create a `.env` file:
+Create a `.env` file inside the backend folder:
 
 ```env
 PORT=5000
 NODE_ENV=development
-DATABASE_PATH=./database/internships.db
+DATABASE_PATH=./internships.db
 ```
 
-### 5. Start the backend server
+## Run the Application
+
+Start development server:
 
 ```bash
 npm run dev
 ```
 
-Server URL:
+Start production server:
+
+```bash
+npm start
+```
+
+API Base URL:
 
 `http://localhost:5000`
+
+## Database Setup
+
+The project uses SQLite with Better-SQLite3.
+
+The database table is automatically created using:
+
+`database/schema.sql`
+
+To insert sample internship records:
+
+```bash
+npm run seed
+```
+
+Five sample internship records are included.
 
 ## API Endpoints
 
@@ -217,57 +190,94 @@ Server URL:
 |---|---|---|
 | GET | `/api/internships` | Get all internships |
 | GET | `/api/internships/:id` | Get internship by ID |
-| POST | `/api/internships` | Create an internship |
-| PUT | `/api/internships/:id` | Update an internship |
-| DELETE | `/api/internships/:id` | Delete an internship |
-| GET | `/api/health` | Check API and database health |
+| POST | `/api/internships` | Create internship |
+| PUT | `/api/internships/:id` | Update internship |
+| DELETE | `/api/internships/:id` | Delete internship |
+| GET | `/api/health` | Database health check |
 
-### Pagination Example
+## Pagination
 
-```text
-GET /api/internships?page=1&limit=5
+Example:
+
+`GET /api/internships?page=1&limit=5`
+
+Response includes:
+
+- Current page
+- Records per page
+- Total records
+- Total pages
+
+Maximum page limit: 100 records.
+
+## POST Request Example
+
+Endpoint:
+
+`POST /api/internships`
+
+Content-Type: `application/json`
+
+```json
+{
+  "title": "Backend Developer Intern",
+  "company": "Example Technologies",
+  "domain": "Full Stack Development",
+  "location": "Remote",
+  "work_mode": "Remote",
+  "description": "Work with Node.js and Express.",
+  "stipend": "8000/month",
+  "duration": "3 Months",
+  "skills": "Node.js, Express, SQLite"
+}
 ```
 
-## Database
+## PUT Request Example
 
-SQLite is used for persistent data storage.
+Endpoint:
 
-The internship table contains:
+`PUT /api/internships/INT001`
 
-- id
-- title
-- company
-- domain
-- location
-- work_mode
-- description
-- stipend
-- duration
-- skills
-- created_at
-- updated_at
+Use the same JSON structure as the POST example, with updated values.
 
-The database schema is available in `backend/database/schema.sql`.
+## DELETE Request Example
 
-## API Testing
+`DELETE /api/internships/INT001`
 
-All CRUD operations were tested using Postman:
+## Validation
 
-- GET – Successfully retrieved internship records.
-- POST – Successfully created an internship.
-- PUT – Successfully updated an internship.
-- DELETE – Successfully deleted an internship.
+The API validates:
 
-## Live Project
+- Required fields
+- Text data types
+- Allowed work modes: Remote, Hybrid and On-site
+- Optional field data types
+- Pagination parameters
 
-**Frontend Demo:**  
-https://prashantkumar0987.github.io/responsive-internship-board/
+## HTTP Status Codes
 
-**GitHub Repository:**  
+| Status | Meaning |
+|---|---|
+| 200 | Successful request |
+| 201 | Resource created |
+| 400 | Invalid request data |
+| 404 | Internship not found |
+| 500 | Internal server error |
+
+## Health Check
+
+`GET /api/health`
+
+Checks whether the API and SQLite database are working.
+
+## Testing
+
+CRUD operations and API endpoints were tested locally using Postman.
+
+## Repository
+
 https://github.com/Prashantkumar0987/responsive-internship-board
 
 ## Author
 
-**Prashant Kumar**
-
-GitHub: https://github.com/Prashantkumar0987
+Prashant Kumar
