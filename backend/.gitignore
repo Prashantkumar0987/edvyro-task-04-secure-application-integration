@@ -2,4 +2,7 @@ node_modules/
 .env
 database/*.db
 database/*.db-shm
-database/*.db-wal
+database/*.db-
+**/*.db
+**/*.db-shm
+**/*.db-wal
